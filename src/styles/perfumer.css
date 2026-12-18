@@ -1,0 +1,594 @@
+.perfumer-section {
+  background:
+    radial-gradient(ellipse at 50% 40%,#18433570,transparent 65%),
+    #061b17;
+  padding: 115px 7%;
+  border-top: 1px solid var(--line);
+}
+
+.perfumer-container {
+  max-width: 1150px;
+  margin: 65px auto 0;
+  background: #0b2a22;
+  border: 1px solid var(--line);
+  position: relative;
+}
+
+.perfumer-welcome {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  min-height: 510px;
+}
+
+.perfumer-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 450px;
+  overflow: hidden;
+  color: var(--gold);
+  background:
+    radial-gradient(circle,#82653130,transparent 65%);
+}
+
+.perfumer-ring {
+  position: absolute;
+  width: 75%;
+  max-width: 340px;
+  aspect-ratio: 1;
+  border: 1px dashed #d6b47865;
+  border-radius: 50%;
+  animation: perfumerSpin 85s linear infinite;
+}
+
+.perfumer-ring::before,
+.perfumer-ring::after {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border: 1px solid #d6b47850;
+  transform: rotate(45deg);
+}
+
+.perfumer-ring::after {
+  transform: rotate(0deg);
+}
+
+.perfumer-ring.inner {
+  width: 52%;
+  max-width: 230px;
+  border: 1px solid #d6b47850;
+  animation-direction: reverse;
+  animation-duration: 60s;
+}
+
+.perfumer-emblem > svg {
+  filter: drop-shadow(0 0 20px #e9ce8a60);
+}
+
+.perfumer-welcome-content {
+  padding: 55px 55px 55px 25px;
+}
+
+.perfumer-small {
+  display: block;
+  font-family: Arial,sans-serif;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+.perfumer-section h3 {
+  font-weight: 400;
+  font-size: clamp(30px,3.6vw,55px);
+  color: var(--ivory);
+  margin: 20px 0;
+}
+
+.perfumer-section p {
+  font-family: Arial,sans-serif;
+  color: var(--muted);
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+.perfumer-welcome-content label {
+  display: block;
+  margin: 30px 0 24px;
+}
+
+.perfumer-welcome-content input {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  background: #061b17;
+  color: var(--ivory);
+  font-family: Georgia,serif;
+  font-size: 17px;
+}
+
+.perfumer-welcome-content input:focus {
+  outline: 1px solid var(--gold);
+}
+
+.perfumer-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 18px 27px;
+  background: linear-gradient(110deg,#d1a765,#f0d6a1);
+  color: #0b271e;
+  font-size: 13px;
+  font-family: Arial,sans-serif;
+  font-weight: 600;
+  transition: .35s;
+}
+
+.perfumer-primary:hover:not(:disabled) {
+  box-shadow: 0 10px 30px #d6b47830;
+  transform: translateY(-3px);
+}
+
+.perfumer-primary:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.perfumer-welcome-content small {
+  display: block;
+  margin-top: 20px;
+  font-family: Arial,sans-serif;
+  color: #9eb0a2;
+  font-size: 12px;
+}
+
+.perfumer-question {
+  padding: clamp(30px,5vw,75px);
+  animation: perfumerAppear .5s ease;
+}
+
+.perfumer-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  color: var(--gold);
+  font-family: Arial,sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.perfumer-progress {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 45px;
+}
+
+.perfumer-progress span {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: #ffffff15;
+  transition: .4s;
+}
+
+.perfumer-progress .progress-filled {
+  background: var(--gold);
+  box-shadow: 0 0 10px #d6b47835;
+}
+
+.perfumer-options {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.perfumer-option {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 18px;
+  padding: 25px;
+  border: 1px solid var(--line);
+  background: #08231c;
+  transition: .3s;
+}
+
+.perfumer-option:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.perfumer-option.option-chosen {
+  border-color: var(--gold);
+  background: #1a4133;
+  box-shadow: inset 0 0 30px #d6b47808;
+}
+
+.option-icon {
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+.perfumer-option strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 400;
+  color: #f1e3c7;
+  margin-bottom: 7px;
+}
+
+.perfumer-option p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.perfumer-option > div:nth-child(2) {
+  flex: 1;
+}
+
+.option-circle {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 1px solid #d6b47870;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.option-chosen .option-circle {
+  background: var(--gold);
+  color: #08231c;
+}
+
+.perfumer-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  margin-top: 40px;
+}
+
+.perfumer-previous,
+.perfumer-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-family: Arial,sans-serif;
+  font-size: 14px;
+}
+
+.perfumer-result {
+  animation: perfumerAppear .8s ease;
+}
+
+.perfumer-result-main {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+}
+
+.perfumer-result-bottle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 45px;
+  background:
+    radial-gradient(ellipse,#85642a25,transparent 70%);
+}
+
+.perfumer-result-bottle .lab-bottle {
+  width: 100%;
+  max-width: 380px;
+}
+
+.perfumer-result-details {
+  padding: 55px;
+  border-left: 1px solid var(--line);
+}
+
+.perfumer-result-details h3 {
+  color: var(--light-gold);
+  margin-bottom: 10px;
+}
+
+.perfumer-result-details h4 {
+  font-size: 24px;
+  font-weight: 400;
+  font-style: italic;
+  color: #e0d7bc;
+  margin-bottom: 18px;
+}
+
+.perfumer-result-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 32px;
+}
+
+.perfumer-result-tags span,
+.perfumer-answer-summary > div:last-child span {
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  color: var(--light-gold);
+  font-size: 13px;
+}
+
+.perfumer-composition {
+  margin: 20px 0 30px;
+}
+
+.perfumer-ingredient {
+  margin-bottom: 17px;
+}
+
+.perfumer-ingredient > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.perfumer-ingredient span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e1e6d6;
+  font-size: 16px;
+}
+
+.perfumer-ingredient i {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+}
+
+.perfumer-ingredient strong {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.perfumer-ingredient-track {
+  background: #ffffff12;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.perfumer-ingredient-track > div {
+  height: 100%;
+  border-radius: 5px;
+  animation: perfumerGrow 1s ease both;
+  transform-origin: left;
+}
+
+.perfumer-reasons,
+.perfumer-answer-summary,
+.perfumer-method {
+  padding: 45px 55px;
+  border-top: 1px solid var(--line);
+}
+
+.perfumer-reasons h3,
+.perfumer-method h3 {
+  font-size: 35px;
+}
+
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.reason-grid article {
+  padding: 25px;
+  background: #08231c;
+  border: 1px solid var(--line);
+}
+
+.reason-grid article > span {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.reason-grid h4 {
+  font-size: 22px;
+  font-weight: 400;
+  margin: 18px 0 12px;
+  color: var(--light-gold);
+}
+
+.reason-grid p {
+  font-size: 13px;
+}
+
+.perfumer-answer-summary > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.perfumer-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 0 55px 45px;
+}
+
+.perfumer-outline {
+  padding: 15px 22px;
+  border: 1px solid var(--line);
+  transition: .3s;
+}
+
+.perfumer-outline:hover {
+  border-color: var(--gold);
+}
+
+.perfumer-method {
+  background: #081e18;
+  animation: perfumerAppear .5s ease;
+}
+
+.perfumer-method p {
+  margin: 14px 0;
+}
+
+.method-weights {
+  display: grid;
+  gap: 10px;
+  max-width: 500px;
+  margin: 25px 0;
+}
+
+.method-weights span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-family: Arial,sans-serif;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  padding-bottom: 12px;
+}
+
+.method-weights strong {
+  color: var(--gold);
+}
+
+.method-formula {
+  padding: 22px;
+  margin: 25px 0;
+  color: var(--gold);
+  background: #d6b4780a;
+  border-left: 2px solid var(--gold);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.perfumer-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  font-family: Arial,sans-serif;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 30px;
+}
+
+@keyframes perfumerAppear {
+  from {opacity:0;transform:translateY(18px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes perfumerSpin {
+  to {transform:rotate(360deg)}
+}
+
+@keyframes perfumerGrow {
+  from {transform:scaleX(0)}
+  to {transform:scaleX(1)}
+}
+
+@media(max-width:900px) {
+  .perfumer-welcome,
+  .perfumer-result-main,
+  .reason-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .perfumer-emblem {
+    min-height: 340px;
+  }
+
+  .perfumer-ring {
+    max-width: 250px;
+  }
+
+  .perfumer-ring.inner {
+    max-width: 170px;
+  }
+
+  .perfumer-welcome-content {
+    padding: 35px;
+  }
+
+  .perfumer-result-details {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 35px;
+  }
+
+  .perfumer-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:600px) {
+  .perfumer-section {
+    padding: 85px 5%;
+  }
+
+  .perfumer-welcome-content,
+  .perfumer-result-details,
+  .perfumer-reasons,
+  .perfumer-answer-summary,
+  .perfumer-method {
+    padding: 25px;
+  }
+
+  .perfumer-actions {
+    padding: 0 25px 30px;
+  }
+
+  .perfumer-option {
+    padding: 17px;
+    gap: 12px;
+  }
+
+  .option-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .perfumer-option strong {
+    font-size: 17px;
+  }
+
+  .perfumer-primary {
+    padding: 16px 19px;
+  }
+
+  .perfumer-result-bottle {
+    padding: 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .perfumer-section * {
+    animation: none !important;
+  }
+}

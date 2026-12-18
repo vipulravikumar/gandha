@@ -1,0 +1,73 @@
+<!doctype html><meta charset="UTF-8"><title>GANDHA browser checks</title>
+<style>body{font:15px system-ui;background:#09231d;color:#efdfbb}iframe{border:0;transform-origin:top left;transform:scale(.65)}pre{white-space:pre-wrap}</style>
+<pre id="log">Testing production site…</pre><iframe src="./index.html" width="1440" height="900"></iframe>
+<script>
+const f=document.querySelector('iframe')
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+function report(msg){document.querySelector('#log').textContent+='\n'+msg}
+function check(test,label){if(!test)throw Error(label)}
+f.onload=async()=>{
+const w=f.contentWindow,d=f.contentDocument,$=s=>d.querySelector(s),all=s=>Array.from(d.querySelectorAll(s))
+const click=async(s,i=0)=>{let el=all(s)[i];check(el&&!el.disabled,'Missing or disabled '+s);el.dispatchEvent(new w.MouseEvent("click",{bubbles:true,cancelable:true}));await wait(65)}
+const value=async(s,v)=>{let el=$(s);Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set.call(el,v);el.dispatchEvent(new w.Event('input',{bubbles:true}));await wait(80)}
+const errors=[]
+w.addEventListener('error',e=>errors.push(e.message))
+const keys=['gandha-creations','gandha-favourites']
+const previous=keys.map(k=>w.localStorage.getItem(k))
+try{
+await wait(1450)
+const style=d.createElement('style');style.textContent='html{scroll-behavior:auto!important}*{animation-duration:.001s!important;transition:none!important}';d.head.append(style)
+check(all('.chapter-link').length===8,'chapters')
+check(all('a[href^="#"]').every(a=>d.getElementById(a.hash.slice(1))),'anchors')
+for(let i=0;i<4;i++){await click('.swatch',i);check(all('.swatch')[i].ariaPressed==='true','swatch')}
+await click('.chapter-picker button');check(!$('#directory').hidden,'directory');await click('#directory a',1)
+report('Home, directory and all internal links passed')
+for(let i=0;i<3;i++){await click('.timeline-point',i);check($('.era-content h3'),'era');await click('.book-pages button',i);check($('.paper-border h3'),'page')}
+for(let i=0;i<4;i++)await click('.material',i)
+check(all('.selected-material').length===4&&all('.material:disabled').length===12,'matrix');await click('.experiment-actions button',1)
+check(!all('.selected-material').length,'reset')
+report('01–02 timeline, manuscripts and combinations passed')
+for(let i=0;i<8;i++){await click('.atlas-marker',i);check($('.atlas-location').textContent.includes(all('.destination-strip button')[i].textContent.trim()),'marker '+i)}
+report('03 all 8 map destinations passed')
+await value('.ingredient-search input','oud');check(all('.ingredient-card').some(e=>e.textContent.includes('Agarwood')),'oud')
+await value('.ingredient-search input','');await click('.show-ingredients')
+check(all('.ingredient-card').length===20,'20 cards')
+await click('.favorite-button');await click('.ingredient-main');check($('dialog[open]'),'dialog');await click('.dialog-header button')
+await click('.ingredient-bottom button',0);await click('.ingredient-bottom button',2);await click('.comparison-launch')
+check(all('.ingredient-profile').length===2,'compare');await click('.dialog-header button')
+report('04 search, 20 ingredients, favourite, modal and compare passed')
+await click('.ds-demo');await wait(350);await click('.ds-start');check($('.ds-status').textContent.includes('Paused'),'pause');await click('.ds-start')
+for(let i=0;i<5;i++)await click('.lab-presets button',i)
+await click('.lab-outline');await click('.lab-options button');await click('.lab-options button')
+await value('.mix-row input','35');await click('.lab-designs button',1);await click('.lab-create')
+let png;w.HTMLAnchorElement.prototype.click=function(){png=this.href}
+await click('.lab-final-actions button',1);check(png?.startsWith('data:image/png;base64,')&&png.length>30000,'png')
+const img=new w.Image();img.src=png;await img.decode();check(img.width===1400&&img.height===1900,'image dimensions')
+await click('.lab-final-actions button');check($('.saved-card'),'save');await click('.saved-card button')
+report('06 presets, blend editing, save, restore and PNG generation passed')
+await click('.perfumer-welcome-content button')
+for(let i of [0,1,4,1,2]){await click('.perfumer-option',i);await click('.perfumer-navigation .perfumer-primary')}
+const perfume=$('.perfumer-result-details h3').textContent
+await click('.perfumer-result-details button')
+check($('.lab-name-field input').value===perfume,'transfer')
+report('07 consultation and transfer passed')
+for(let i=0;i<6;i++){await click('.ms-tabs button',i);await click('.ms-molecule-list button',i);check($('.ms-formula').textContent,'formula')}
+check($('.ms-stat-grid').textContent.includes('1,875'),'results')
+report('08 comparison, chemistry and results passed')
+for(const width of [1440,1280,1024,820,768,430,390,360,320]){
+f.width=width;await wait(220)
+const out=all('section').filter(e=>e.scrollWidth>width+2).map(e=>e.id)
+report(width+'px • '+(d.documentElement.scrollWidth>width+1?'OVERFLOW ':'fit ')+out.join(','))
+}
+f.width=1280;await wait(250)
+$('.ds-workspace').scrollIntoView()
+for(let n=0;n<70&&!$('.ds-result');n++)await wait(500)
+check($('.ds-result'),'guided demo completion')
+await click('.ds-reset');check(!$('.ds-result'),'reset')
+report('05 guided run, pause, resume, completion and reset passed')
+check(!errors.length,errors.join(' / '))
+report('DONE')
+}catch(e){report('FAIL '+e.message+' '+e.stack)}
+finally{keys.forEach((k,i)=>previous[i]===null?w.localStorage.removeItem(k):w.localStorage.setItem(k,previous[i]))}
+}
+</script>

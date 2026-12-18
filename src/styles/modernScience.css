@@ -1,0 +1,633 @@
+.ms-section {
+  background:
+    radial-gradient(ellipse at 30% 20%,#1a443350,transparent 45%),
+    #09231d;
+  padding: 115px 7%;
+  border-top: 1px solid var(--line);
+}
+
+.ms-container {
+  max-width: 1350px;
+  margin: 65px auto 0;
+}
+
+.ms-container p {
+  font-family: Arial,sans-serif;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.ms-container h3 {
+  font-weight: 400;
+  font-size: clamp(29px,3vw,48px);
+  color: var(--ivory);
+  margin: 18px 0;
+}
+
+.ms-container h4 {
+  font-weight: 400;
+  font-size: 25px;
+  color: var(--light-gold);
+  margin: 18px 0;
+}
+
+.ms-label,
+.ms-comparison-top span,
+.ms-molecule-header span {
+  font-family: Arial,sans-serif;
+  font-size: 10px;
+  letter-spacing: 2.4px;
+  color: var(--gold);
+  line-height: 1.7;
+}
+
+.ms-tabs {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.ms-tabs button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px;
+  color: #bdc9bf;
+  background: #082019;
+  border: 1px solid var(--line);
+  font-family: Arial,sans-serif;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.ms-tabs button:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.ms-tabs .ms-active {
+  background: var(--gold);
+  color: #09231d;
+}
+
+.ms-tabs .ms-active:hover {
+  color: #09231d;
+}
+
+.ms-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  border: 1px solid var(--line);
+  animation: msReveal .5s ease;
+}
+
+.ms-comparison article {
+  padding: clamp(30px,4.5vw,68px);
+  background:
+    radial-gradient(ellipse at top left,#77542c25,transparent 65%),
+    #0a281f;
+}
+
+.ms-comparison article:nth-child(2) {
+  background:
+    radial-gradient(ellipse at top right,#25816b20,transparent 65%),
+    #0b3027;
+  border-left: 1px solid var(--line);
+}
+
+.ms-comparison-top,
+.ms-molecule-header {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: var(--gold);
+}
+
+.ms-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 30px 0;
+}
+
+.ms-tags span {
+  color: #e6d4ac;
+  border: 1px solid var(--line);
+  padding: 9px 13px;
+  font-size: 14px;
+}
+
+.ms-principle {
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.ms-principle small,
+.ms-properties small,
+.ms-mathematics article > small {
+  display: block;
+  font-family: Arial,sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.ms-principle strong {
+  display: block;
+  font-weight: 400;
+  margin-top: 12px;
+  font-size: 22px;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.ms-vs {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--gold);
+  background: #09231d;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  border-radius: 50%;
+  font-size: 17px;
+}
+
+.ms-observation {
+  margin-top: 20px;
+  border-left: 2px solid var(--gold);
+  background: #d6b47808;
+  padding: 23px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  color: var(--gold);
+}
+
+.ms-observation svg {
+  flex-shrink: 0;
+}
+
+.ms-subheading {
+  margin: 115px 0 55px;
+  text-align: center;
+}
+
+.ms-subheading h3 {
+  font-size: clamp(36px,4vw,66px);
+}
+
+.ms-chemistry {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  border: 1px solid var(--line);
+}
+
+.ms-molecule-list {
+  background: #071d18;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ms-molecule-list button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 23px 18px;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  transition: .3s;
+}
+
+.ms-molecule-list button i {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ms-molecule-list button > div {
+  flex: 1;
+}
+
+.ms-molecule-list button strong {
+  display: block;
+  font-weight: 400;
+  font-size: 21px;
+  color: #ecdfc1;
+}
+
+.ms-molecule-list button small {
+  color: #9fb7a7;
+  font-size: 12px;
+  font-family: Arial,sans-serif;
+  margin-top: 7px;
+  display: block;
+}
+
+.ms-molecule-list button svg {
+  color: var(--gold);
+}
+
+.ms-molecule-list button:hover,
+.ms-molecule-list .molecule-active {
+  background: #174034;
+  padding-left: 25px;
+}
+
+.ms-molecule-panel {
+  background:
+    radial-gradient(ellipse at 70% 20%,#24513e65,transparent 60%),
+    #0d3026;
+  padding: clamp(30px,5vw,70px);
+  animation: msReveal .5s ease;
+}
+
+.ms-formula {
+  font-size: clamp(45px,6vw,88px);
+  margin: 23px 0;
+  letter-spacing: 3px;
+}
+
+.ms-properties {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 20px;
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ms-properties strong {
+  display: block;
+  color: var(--light-gold);
+  font-weight: 400;
+  font-size: 19px;
+  margin-top: 10px;
+}
+
+.ms-atom-composition {
+  margin: 30px 0;
+  display: grid;
+  gap: 18px;
+}
+
+.ms-element {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.ms-element-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ms-element-info strong {
+  font-size: 22px;
+  width: 22px;
+  font-weight: 400;
+}
+
+.ms-element-info span {
+  flex: 1;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: Arial,sans-serif;
+}
+
+.ms-element-info b {
+  color: #e8d6ac;
+  font-weight: 400;
+}
+
+.ms-atom-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ms-atom-dots i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 2px 2px 3px #ffffff40;
+  animation: msAtom .4s ease both;
+}
+
+.ms-chemical-aroma {
+  font-size: 22px;
+  color: var(--gold);
+  font-style: italic;
+  margin: 22px 0 12px;
+}
+
+.ms-molecule-panel .academic-link {
+  margin-top: 20px;
+}
+
+.ms-caption {
+  display: block;
+  color: #9eb2a4;
+  font-size: 11px;
+  margin-top: 15px;
+  line-height: 1.7;
+  font-family: Arial,sans-serif;
+}
+
+.ms-mathematics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ms-mathematics article {
+  background: #0c3026;
+  border: 1px solid var(--line);
+  padding: 45px;
+  color: var(--gold);
+}
+
+.ms-mathematics article > svg {
+  margin-bottom: 20px;
+}
+
+.ms-mathematics h4 {
+  font-size: 30px;
+}
+
+.ms-equation {
+  padding: 20px 15px;
+  background: #061b17;
+  border: 1px solid var(--line);
+  margin: 25px 0;
+  font-size: 23px;
+  color: var(--light-gold);
+  text-align: center;
+}
+
+.ms-large-number {
+  display: block;
+  font-size: clamp(55px,6vw,90px);
+  color: var(--gold);
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.ms-mathematics article a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  font-size: 13px;
+  font-family: Arial,sans-serif;
+  color: #e3c589;
+}
+
+.ms-results {
+  margin-top: 75px;
+  padding: clamp(28px,5vw,70px);
+  background: #061d17;
+  border: 1px solid var(--line);
+}
+
+.ms-stat-grid {
+  margin: 40px 0;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border: 1px solid var(--line);
+}
+
+.ms-stat-grid > div {
+  display: flex;
+  flex-direction: column;
+  padding: 27px 15px;
+  gap: 13px;
+  align-items: center;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+
+.ms-stat-grid > div:last-child {
+  border-right: none;
+}
+
+.ms-stat-grid strong {
+  font-size: clamp(30px,3.3vw,52px);
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.ms-stat-grid span {
+  font-size: 12px;
+  font-family: Arial,sans-serif;
+  line-height: 1.5;
+  color: #adc0b3;
+}
+
+.ms-chart {
+  background: #0c2a22;
+  padding: 25px;
+  border: 1px solid var(--line);
+}
+
+.ms-chart h4 {
+  margin: 0 0 25px;
+}
+
+.ms-chart-container {
+  width: 100%;
+  height: 340px;
+}
+
+.ms-test-list {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+  margin: 35px 0;
+}
+
+.ms-test-list div {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #c7d8c9;
+  font-family: Arial,sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ms-test-list svg {
+  color: #8fc99d;
+  flex-shrink: 0;
+}
+
+.ms-results .ms-limitations {
+  border-left: 2px solid var(--gold);
+  padding: 18px 20px;
+  background: #d6b47808;
+  font-size: 13px;
+}
+
+.ms-sustainability {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 17px;
+}
+
+.ms-sustainability article {
+  border: 1px solid var(--line);
+  background: #0c2c23;
+  padding: 38px;
+  transition: .35s;
+}
+
+.ms-sustainability article:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.ms-sustainability article svg {
+  color: var(--gold);
+}
+
+.ms-sustainability article > span {
+  display: inline-block;
+  color: var(--gold);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  font-size: 15px;
+  margin-top: 22px;
+}
+
+.ms-references {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+  margin-top: 45px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 35px;
+}
+
+@keyframes msReveal {
+  from {opacity:0;transform:translateY(17px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes msAtom {
+  from {opacity:0;transform:scale(.3)}
+  to {opacity:1;transform:scale(1)}
+}
+
+@media(max-width:1000px) {
+  .ms-tabs {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .ms-stat-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .ms-chemistry {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-molecule-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .ms-mathematics article {
+    padding: 30px;
+  }
+}
+
+@media(max-width:750px) {
+  .ms-section {
+    padding: 85px 5%;
+  }
+
+  .ms-comparison,
+  .ms-mathematics,
+  .ms-sustainability,
+  .ms-test-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-comparison article:nth-child(2) {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .ms-vs {
+    display: none;
+  }
+
+  .ms-subheading {
+    margin-top: 85px;
+  }
+
+  .ms-chart {
+    padding: 15px 5px;
+  }
+
+  .ms-chart h4 {
+    padding-left: 12px;
+  }
+
+  .ms-results {
+    padding: 23px 16px;
+  }
+
+  .ms-stat-grid > div {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media(max-width:500px) {
+  .ms-tabs {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .ms-molecule-list {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+
+  .ms-properties {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-element {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ms-molecule-panel,
+  .ms-sustainability article {
+    padding: 23px;
+  }
+
+  .ms-equation {
+    font-size: 19px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .ms-section * {
+    animation: none !important;
+  }
+}

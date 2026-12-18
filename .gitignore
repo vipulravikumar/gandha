@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Production builds
+dist/
+dist-ssr/
+.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+*.local
+.npmrc
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# macOS metadata
+.DS_Store
+._*
+
+# Editor settings
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Testing and coverage reports
+coverage/
+.nyc_output/
+
+# Backups and temporary files
+backups/
+*.bak
+*.tmp
+*.zip

@@ -1,0 +1,46 @@
+{
+  "total": 1875,
+  "unique": 1837,
+  "uniqueness": 97.97,
+  "passed": 1875,
+  "failed": 0,
+  "choices": [
+    5,
+    5,
+    5,
+    5,
+    3
+  ],
+  "distribution": [
+    {
+      "name": "Maharaja’s Reserve",
+      "count": 551,
+      "percentage": 29.39
+    },
+    {
+      "name": "Prabhat",
+      "count": 406,
+      "percentage": 21.65
+    },
+    {
+      "name": "Gulistan",
+      "count": 364,
+      "percentage": 19.41
+    },
+    {
+      "name": "Kesar Mahal",
+      "count": 311,
+      "percentage": 16.59
+    },
+    {
+      "name": "Varsha",
+      "count": 204,
+      "percentage": 10.88
+    },
+    {
+      "name": "Sacred Embers",
+      "count": 39,
+      "percentage": 2.08
+    }
+  ]
+}

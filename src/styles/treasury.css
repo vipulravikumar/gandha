@@ -1,0 +1,615 @@
+.treasury-section {
+  background:
+    radial-gradient(ellipse at 50% 20%,#17473450,transparent 45%),
+    #09231d;
+  border-top: 1px solid var(--line);
+  padding: 115px 7%;
+}
+
+.treasury-container {
+  max-width: 1400px;
+  margin: 60px auto 0;
+}
+
+.treasury-stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 32px 0;
+  margin-bottom: 45px;
+}
+
+.treasury-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-right: 1px solid var(--line);
+}
+
+.treasury-stats > div:last-child {
+  border: none;
+}
+
+.treasury-stats strong {
+  font-size: 43px;
+  color: var(--light-gold);
+  font-weight: 400;
+}
+
+.treasury-stats span {
+  font-family: Arial,sans-serif;
+  letter-spacing: 2px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.treasury-toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+}
+
+.ingredient-search {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  background: #061b17;
+  color: var(--gold);
+}
+
+.ingredient-search:focus-within {
+  border-color: var(--gold);
+}
+
+.ingredient-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  background: none;
+  color: var(--ivory);
+  border: none;
+  outline: none;
+  font-family: Arial,sans-serif;
+  font-size: 14px;
+}
+
+.ingredient-search input::placeholder {
+  color: #849b8e;
+}
+
+.treasury-toolbar select {
+  width: 180px;
+  padding: 15px;
+  background: #061b17;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  font-family: Arial,sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.treasury-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.treasury-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  color: #bccbbf;
+  padding: 12px 20px;
+  font-family: Arial,sans-serif;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.treasury-filters button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.treasury-filters .filter-active {
+  background: var(--gold);
+  color: #09231d;
+  border-color: var(--gold);
+}
+
+.treasury-filters .filter-active:hover {
+  color: #09231d;
+}
+
+.treasury-results {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px 0 20px;
+  font-family: Arial,sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.treasury-results button {
+  color: var(--gold);
+}
+
+.treasury-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+}
+
+.ingredient-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: #0d2c24;
+  border: 1px solid var(--line);
+  transition: transform .4s,border-color .4s,background .4s;
+  animation: treasuryReveal .5s ease both;
+}
+
+.ingredient-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--ingredient-color);
+  background: #12372d;
+}
+
+.ingredient-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.favorite-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  transition: transform .3s;
+}
+
+.favorite-button:hover {
+  transform: scale(1.2);
+}
+
+.ingredient-main {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  width: 100%;
+  flex: 1;
+}
+
+.ingredient-art {
+  width: 160px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--ingredient-color);
+  margin: 12px auto 22px;
+}
+
+.ingredient-halo {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  background: var(--ingredient-color);
+  opacity: .1;
+  filter: blur(17px);
+}
+
+.ingredient-mandala {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 1.3s ease;
+}
+
+.ingredient-card:hover .ingredient-mandala {
+  transform: rotate(40deg);
+}
+
+.ingredient-art > svg:last-child {
+  transition: transform .5s;
+}
+
+.ingredient-card:hover .ingredient-art > svg:last-child {
+  transform: scale(1.12);
+}
+
+.treasury-family {
+  font-family: Arial,sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ingredient-main h3,
+.ingredient-profile h3 {
+  font-weight: 400;
+  color: var(--ivory);
+  font-size: 27px;
+  margin: 13px 0 9px;
+}
+
+.ingredient-main em,
+.ingredient-profile em {
+  font-size: 14px;
+  color: #afc2b1;
+}
+
+.ingredient-main p {
+  font-size: 13px;
+  font-family: Arial,sans-serif;
+  color: #aabbac;
+  line-height: 1.7;
+  margin: 18px 0 24px;
+}
+
+.ingredient-bottom {
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 18px;
+}
+
+.ingredient-bottom button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-family: Arial,sans-serif;
+  color: var(--gold);
+}
+
+.ingredient-bottom button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.ingredient-bottom button:hover:not(:disabled) {
+  color: #fff0c9;
+}
+
+.show-ingredients {
+  display: block;
+  padding: 17px 35px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  margin: 40px auto;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.show-ingredients:hover {
+  background: var(--gold);
+  color: #09231d;
+}
+
+.treasury-empty {
+  padding: 65px 15px;
+  text-align: center;
+  color: var(--gold);
+}
+
+.treasury-empty h3 {
+  font-weight: 400;
+  font-size: 27px;
+  margin: 20px;
+}
+
+.treasury-empty button {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.comparison-bar {
+  position: sticky;
+  top: 95px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  background: #153b30;
+  border: 1px solid var(--gold);
+  padding: 15px 20px;
+  margin-bottom: 25px;
+  color: var(--gold);
+  box-shadow: 0 8px 30px #0004;
+}
+
+.comparison-names {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.comparison-names button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #09231d;
+  padding: 9px 13px;
+  font-size: 14px;
+}
+
+.comparison-names span {
+  font-family: Arial,sans-serif;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.comparison-launch {
+  background: var(--gold);
+  color: #06221b;
+  font-family: Arial,sans-serif;
+  font-size: 13px;
+  padding: 13px 20px;
+  white-space: nowrap;
+}
+
+.comparison-launch:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.treasury-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw,540px);
+  max-height: 88vh;
+  border: 1px solid var(--gold);
+  color: var(--ivory);
+  background: #0c2b23;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.treasury-dialog[open] {
+  animation: treasuryReveal .4s ease both;
+}
+
+.treasury-dialog::backdrop {
+  background: #020e0bcc;
+  backdrop-filter: blur(8px);
+}
+
+.treasury-dialog.double-dialog {
+  width: min(94vw,1020px);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0b271f;
+  border-bottom: 1px solid var(--line);
+  padding: 20px 28px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  color: var(--gold);
+}
+
+.dialog-header span {
+  font-family: Arial,sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.profiles-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.double-dialog .profiles-layout {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.ingredient-profile {
+  padding: 30px;
+  text-align: center;
+}
+
+.ingredient-profile + .ingredient-profile {
+  border-left: 1px solid var(--line);
+}
+
+.ingredient-profile .ingredient-art {
+  width: 120px;
+}
+
+.ingredient-profile h3 {
+  font-size: 35px;
+}
+
+.treasury-native {
+  color: var(--gold);
+  font-size: 18px;
+  margin-bottom: 9px;
+}
+
+.profile-aroma {
+  margin: 24px 0;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--light-gold);
+}
+
+.profile-row {
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.profile-row small {
+  font-family: Arial,sans-serif;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.profile-row p {
+  font-family: Arial,sans-serif;
+  color: #c4d2c7;
+  line-height: 1.8;
+  font-size: 14px;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+
+.treasury-references {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 30px 0;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.treasury-references p {
+  color: var(--muted);
+  font-family: Arial,sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 850px;
+}
+
+@keyframes treasuryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:1150px) {
+  .treasury-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media(max-width:850px) {
+  .treasury-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .treasury-section {
+    padding: 85px 5%;
+  }
+
+  .treasury-stats span {
+    letter-spacing: 1px;
+    font-size: 9px;
+  }
+
+  .comparison-bar {
+    top: 78px;
+    flex-wrap: wrap;
+  }
+}
+
+@media(max-width:600px) {
+  .treasury-stats {
+    grid-template-columns: repeat(2,1fr);
+    gap: 28px 0;
+  }
+
+  .treasury-stats > div:nth-child(2) {
+    border-right: none;
+  }
+
+  .treasury-toolbar {
+    flex-direction: column;
+  }
+
+  .treasury-toolbar select {
+    width: 100%;
+  }
+
+  .treasury-filters button {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .treasury-grid {
+    gap: 10px;
+  }
+
+  .ingredient-card {
+    padding: 13px;
+  }
+
+  .ingredient-art {
+    width: 110px;
+  }
+
+  .ingredient-main h3 {
+    font-size: 21px;
+  }
+
+  .ingredient-main em {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .ingredient-bottom {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .treasury-family {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .double-dialog .profiles-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ingredient-profile + .ingredient-profile {
+    border-left: none;
+    border-top: 1px solid var(--gold);
+  }
+
+  .comparison-bar {
+    padding: 12px;
+  }
+
+  .comparison-launch {
+    width: 100%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .ingredient-card,
+  .treasury-dialog[open] {
+    animation: none;
+  }
+}
